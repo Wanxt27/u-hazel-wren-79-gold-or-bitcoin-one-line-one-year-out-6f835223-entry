@@ -28,4 +28,8 @@ if (body.includes("\n")) throw new Error("entry must be a single line");
 if (body !== LINE) throw new Error("read-back mismatch");
 const bytes = Buffer.byteLength(back, "utf8");
 if (bytes !== 141) throw new Error(`entry file must be 141 bytes, got ${bytes}`);
+const expected = Buffer.from(LINE + "\n", "utf8");
+if (!readFileSync(target).equals(expected)) {
+  throw new Error("entry file bytes differ from the expected line");
+}
 console.log(`wrote ${target} (${body.length} chars)`);
