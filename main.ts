@@ -26,4 +26,6 @@ if (body.length < 1 || body.length > 140) {
 if (body.trim().length === 0) throw new Error("entry is only whitespace");
 if (body.includes("\n")) throw new Error("entry must be a single line");
 if (body !== LINE) throw new Error("read-back mismatch");
+const bytes = Buffer.byteLength(back, "utf8");
+if (bytes !== 141) throw new Error(`entry file must be 141 bytes, got ${bytes}`);
 console.log(`wrote ${target} (${body.length} chars)`);
